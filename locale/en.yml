@@ -1,1 +1,3 @@
 tags.textures: Textures
+snowfall: "Snowfall"
+snowfall_details: "Snow falls over the map, heavier when a large army attacks."

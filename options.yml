@@ -1,0 +1,11 @@
+meta:
+  version: 1.0.0
+options:
+- name: snowfall
+  url: ConqueringChristmas.snowfall
+  header: '{{snowfall}}'
+  text: '{{snowfall_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
