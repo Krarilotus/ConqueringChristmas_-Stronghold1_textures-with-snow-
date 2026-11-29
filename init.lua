@@ -7,9 +7,9 @@ local SNOW = {
     per = 300,
     max = 4096,
     layers = {
-      { share = 45, size = 1, speed = { 0.45, 0.7 }, alpha = 0.62, sway = 1, swayTime = 5, wind = 0.6 },
-      { share = 38, size = 2, speed = { 0.85, 1.2 }, alpha = 0.85, sway = 1, swayTime = 4, wind = 0.8, soft = 0.6 },
-      { share = 17, size = 3, speed = { 1.4, 2.0 }, alpha = 0.97, sway = 2, swayTime = 3.5, wind = 1, soft = 0.6 },
+      { share = 45, size = { 1, 1.4 }, speed = { 0.45, 0.7 }, alpha = 0.62, sway = 1, swayTime = 5, wind = 0.6 },
+      { share = 38, size = { 1.6, 2.4 }, speed = { 0.85, 1.2 }, alpha = 0.85, sway = 1, swayTime = 4, wind = 0.8, soft = 0.6 },
+      { share = 17, size = { 2.6, 3.4 }, speed = { 1.4, 2.0 }, alpha = 0.97, sway = 2, swayTime = 3.5, wind = 1, soft = 0.6 },
     },
   },
   states = {
