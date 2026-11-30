@@ -9,3 +9,47 @@ options:
   contents:
     type: boolean
     value: true
+- name: snowiness
+  url: ConqueringChristmas.snowiness
+  header: '{{snowiness}}'
+  text: '{{snowiness_details}}'
+  display: Choice
+  contents:
+    choices:
+    - name: calm
+      text: '{{snowiness_calm}}'
+    - name: normal
+      text: '{{snowiness_normal}}'
+    - name: snowy
+      text: '{{snowiness_snowy}}'
+    value: normal
+- name: attackStorms
+  url: ConqueringChristmas.attackStorms
+  header: '{{attackStorms}}'
+  text: '{{attackStorms_details}}'
+  display: Choice
+  contents:
+    choices:
+    - name: off
+      text: '{{attackStorms_off}}'
+    - name: mild
+      text: '{{attackStorms_mild}}'
+    - name: normal
+      text: '{{attackStorms_normal}}'
+    - name: strong
+      text: '{{attackStorms_strong}}'
+    value: normal
+- name: stormStrength
+  url: ConqueringChristmas.stormStrength
+  header: '{{stormStrength}}'
+  text: '{{stormStrength_details}}'
+  display: Choice
+  contents:
+    choices:
+    - name: gentle
+      text: '{{stormStrength_gentle}}'
+    - name: normal
+      text: '{{stormStrength_normal}}'
+    - name: wild
+      text: '{{stormStrength_wild}}'
+    value: normal

@@ -43,10 +43,43 @@ local SNOW = {
   windEase = 3,
 }
 
+-- The options besides "normal" (the values above): how often the drift climbs to heavy snow and
+-- storms, how strongly attacks tilt it, and how strong storm motion is.
+local SNOWINESS = {
+  calm = { thick = 0.15, heavy = 0.02, storm = 0.02 },
+  snowy = { thick = 0.45, heavy = 0.3, storm = 0.15 },
+}
+local ATTACK_STORMS = { off = { 1 }, mild = { 1.4, 1.9, 3.5 }, strong = { 2.4, 3.6, 12 } }
+local STORM_STRENGTH = { gentle = 0.6, wild = 1.4 }
+
+local function state(name)
+  for _, st in ipairs(SNOW.states) do
+    if st.name == name then return st end
+  end
+end
+
+local function configure(config)
+  local snowiness = SNOWINESS[config.snowiness]
+  if snowiness then
+    state("steady").next.thick = snowiness.thick
+    state("steady").next.heavy = snowiness.heavy
+    state("blizzard").next.storm = snowiness.storm
+  end
+  SNOW.pressure.attacks = ATTACK_STORMS[config.attackStorms] or SNOW.pressure.attacks
+  local strength = STORM_STRENGTH[config.stormStrength] or 1
+  for _, st in ipairs(SNOW.states) do
+    if st.gust then st.gust = st.gust * strength end
+    if st.turbulence then st.turbulence = st.turbulence * strength end
+    if st.lift then st.lift = math.min(1, st.lift * strength) end
+  end
+end
+
 return {
   enable = function(self, config)
     modules.files:registerFileSource('ucp/plugins/ConqueringChristmas/resources/')
-    if type(config) ~= "table" or config.snowfall ~= false then
+    if type(config) ~= "table" then config = {} end
+    if config.snowfall ~= false then
+      configure(config)
       modules["map-weather"]:setWeather(SNOW)
     end
   end,
