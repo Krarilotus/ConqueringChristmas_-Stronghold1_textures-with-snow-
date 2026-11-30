@@ -53,8 +53,8 @@ local ATTACK_STORMS = { off = { 1 }, mild = { 1.4, 1.9, 3.5 }, strong = { 2.4, 3
 local STORM_STRENGTH = { gentle = 0.6, wild = 1.4 }
 
 local function state(name)
-  for _, st in ipairs(SNOW.states) do
-    if st.name == name then return st end
+  for i = 1, #SNOW.states do
+    if SNOW.states[i].name == name then return SNOW.states[i] end
   end
 end
 
@@ -67,10 +67,11 @@ local function configure(config)
   end
   SNOW.pressure.attacks = ATTACK_STORMS[config.attackStorms] or SNOW.pressure.attacks
   local strength = STORM_STRENGTH[config.stormStrength] or 1
-  for _, st in ipairs(SNOW.states) do
+  for i = 1, #SNOW.states do
+    local st = SNOW.states[i]
     if st.gust then st.gust = st.gust * strength end
     if st.turbulence then st.turbulence = st.turbulence * strength end
-    if st.lift then st.lift = math.min(1, st.lift * strength) end
+    if st.lift then st.lift = st.lift * strength > 1 and 1 or st.lift * strength end
   end
 end
 
